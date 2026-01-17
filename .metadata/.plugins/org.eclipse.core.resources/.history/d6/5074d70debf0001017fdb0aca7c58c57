@@ -1,0 +1,11 @@
+package entites;
+
+import enums.WorkerLevel;
+
+public class Worker {
+	private String name;
+	private WorkerLevel level;
+	private Integer id;
+	
+
+}

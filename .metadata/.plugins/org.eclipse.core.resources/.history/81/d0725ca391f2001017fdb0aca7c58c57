@@ -1,0 +1,59 @@
+package employee_management_system;
+
+import java.util.Scanner;
+
+import entites.Employee;
+import entites.EmployeeService;
+import enums.Role;
+
+public class Main {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		
+		System.out.println("=== SISTEMA DE FUNCIONÁRIOS ===");
+		System.out.println("Escolha uma opção:");
+		System.out.println("1 - Listar todos os funcionários");
+		System.out.println("2 - Buscar funcionário por ID");
+		System.out.println("3 - Adicionar funcionário");
+		System.out.println("4 - Inativar funcionário");
+		System.out.print("Opção: ");
+		int option = sc.nextInt();
+		Employee e=new Employee();
+		EmployeeService es = new EmployeeService();
+		
+		
+		if(option== 1) {
+			System.out.println("Lista de funcionario:");
+			e.toString();	
+		}
+		if(option==2) {
+			System.out.println("Digite o ID do fúncionario que deseja buscar:");
+			Long employeeId=sc.nextLong();
+			es.findById(employeeId);
+		}
+		
+		if(option==3) {
+			System.out.println("Digite os Dados do funcionario que deseja adiccionar");
+			System.out.println();
+			
+			System.out.print("Nome:");
+			String name = sc.nextLine();
+			
+			System.out.println("Nivel de cargo: ex: JUNIOR, MID_LEVEL e SENIOR");
+			String roleInput = sc.next();
+			Role role = Role.valueOf(roleInput.toUpperCase());
+			es.addEmployee(name, role);
+		}
+		
+		if(option == 4) {
+			System.out.println("Digite o ID di fúncionario que deseja ser inativado:");
+			Long Id = sc.nextLong();
+			es.removeEmployee(Id);
+		}
+		sc.close();
+		
+	
+	}
+
+}

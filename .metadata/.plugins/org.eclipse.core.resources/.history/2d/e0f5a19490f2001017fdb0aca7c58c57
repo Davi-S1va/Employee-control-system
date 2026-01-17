@@ -1,0 +1,40 @@
+package employee_management_system;
+
+import java.util.Scanner;
+
+import entites.Employee;
+import entites.EmployeeService;
+
+public class Main {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		
+		System.out.println("=== SISTEMA DE FUNCIONÁRIOS ===");
+		System.out.println("Escolha uma opção:");
+		System.out.println("1 - Listar todos os funcionários");
+		System.out.println("2 - Buscar funcionário por ID");
+		System.out.println("3 - Remover funcionário");
+		System.out.println("4 - Ativar funcionário");
+		System.out.println("5 - Inativar funcionário");
+		System.out.println("0 - Sair");
+		System.out.print("Opção: ");
+		int option = sc.nextInt();
+		Employee e=new Employee();
+		EmployeeService es = new EmployeeService();
+		
+		if(option== 1) {
+			
+			e.toString();	
+		}
+		if(option==2) {
+			System.out.println("Digite o ID do fúncionario que deseja buscar:");
+			Long employeeId=sc.nextLong();
+			es.findById(employeeId);
+		}
+		sc.close();
+		
+	
+	}
+
+}

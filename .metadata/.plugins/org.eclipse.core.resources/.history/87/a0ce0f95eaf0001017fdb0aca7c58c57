@@ -1,0 +1,6 @@
+package enums.copy;
+
+public enum WorkerLevel {
+	
+
+}

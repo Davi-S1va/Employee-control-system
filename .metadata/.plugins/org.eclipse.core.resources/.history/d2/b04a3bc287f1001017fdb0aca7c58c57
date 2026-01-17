@@ -1,0 +1,33 @@
+package entites;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class EmployeeService {
+	private List<Employee> employees = new ArrayList<>();;
+	private Integer idCounter;
+	
+	public EmployeeService() {
+	}
+
+	public EmployeeService(Integer idCounter) {
+		this.idCounter = idCounter;
+	}
+
+	public List<Employee> getEmployees() {
+		return employees;
+	}
+
+
+	public Integer getIdCounter() {
+		return idCounter;
+	}
+
+	public void setIdCounter(Integer idCounter) {
+		this.idCounter = idCounter;
+	}
+	
+	
+	
+
+}

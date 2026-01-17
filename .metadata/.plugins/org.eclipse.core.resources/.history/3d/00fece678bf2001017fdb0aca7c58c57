@@ -1,0 +1,11 @@
+package entites;
+
+import enums.Status;
+
+public class Employee {
+	private Integer id;
+	private String name;
+	private Status status;
+
+}
+
